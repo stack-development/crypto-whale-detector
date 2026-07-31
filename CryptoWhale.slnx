@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/services/">
+    <Project Path="services/CryptoWhale.Analytics/CryptoWhale.Analytics.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/CryptoWhale.Api/CryptoWhale.Api.csproj" />
+    <Project Path="src/CryptoWhale.Application/CryptoWhale.Application.csproj" />
+    <Project Path="src/CryptoWhale.Domain/CryptoWhale.Domain.csproj" />
+    <Project Path="src/CryptoWhale.Infrastructure/CryptoWhale.Infrastructure.csproj" />
+  </Folder>
+</Solution>
