@@ -11,6 +11,8 @@ public class PriceService : IPriceService
     private readonly ConcurrentDictionary<string, IPriceProvider> _providers = new();
     private readonly IServiceProvider _serviceProvider;
 
+    public event Action<PriceTick>? OnPriceReceived;
+
     public PriceService(IServiceProvider serviceProvider)
     {
         _serviceProvider = serviceProvider;
@@ -25,6 +27,7 @@ public class PriceService : IPriceService
         provider.OnPriceReceived += tick =>
         {
             _lastPrices[tick.Symbol] = tick;
+            OnPriceReceived?.Invoke(tick);
         };
 
         provider.StartAsync().Wait();

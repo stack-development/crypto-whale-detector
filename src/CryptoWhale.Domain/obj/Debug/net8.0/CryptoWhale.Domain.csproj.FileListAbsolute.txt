@@ -1,0 +1,12 @@
+/home/yopx/ProjectsCSharp/CryptoWhale/src/CryptoWhale.Domain/bin/Debug/net8.0/CryptoWhale.Domain.deps.json
+/home/yopx/ProjectsCSharp/CryptoWhale/src/CryptoWhale.Domain/bin/Debug/net8.0/CryptoWhale.Domain.dll
+/home/yopx/ProjectsCSharp/CryptoWhale/src/CryptoWhale.Domain/bin/Debug/net8.0/CryptoWhale.Domain.pdb
+/home/yopx/ProjectsCSharp/CryptoWhale/src/CryptoWhale.Domain/obj/Debug/net8.0/CryptoWhale.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/home/yopx/ProjectsCSharp/CryptoWhale/src/CryptoWhale.Domain/obj/Debug/net8.0/CryptoWhale.Domain.AssemblyInfoInputs.cache
+/home/yopx/ProjectsCSharp/CryptoWhale/src/CryptoWhale.Domain/obj/Debug/net8.0/CryptoWhale.Domain.AssemblyInfo.cs
+/home/yopx/ProjectsCSharp/CryptoWhale/src/CryptoWhale.Domain/obj/Debug/net8.0/CryptoWhale.Domain.csproj.CoreCompileInputs.cache
+/home/yopx/ProjectsCSharp/CryptoWhale/src/CryptoWhale.Domain/obj/Debug/net8.0/CryptoWhale.Domain.sourcelink.json
+/home/yopx/ProjectsCSharp/CryptoWhale/src/CryptoWhale.Domain/obj/Debug/net8.0/CryptoWhale.Domain.dll
+/home/yopx/ProjectsCSharp/CryptoWhale/src/CryptoWhale.Domain/obj/Debug/net8.0/refint/CryptoWhale.Domain.dll
+/home/yopx/ProjectsCSharp/CryptoWhale/src/CryptoWhale.Domain/obj/Debug/net8.0/CryptoWhale.Domain.pdb
+/home/yopx/ProjectsCSharp/CryptoWhale/src/CryptoWhale.Domain/obj/Debug/net8.0/ref/CryptoWhale.Domain.dll
