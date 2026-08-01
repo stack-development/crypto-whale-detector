@@ -1,3 +1,0 @@
-1.PriceTick
-2.Interface IPriceProvider Application он получает цены событие
-3.Infrastructure MockPriceProvider это заглушка временаня, в апи зарегистрировать его и добавить эндпоинт /api/prices/last
