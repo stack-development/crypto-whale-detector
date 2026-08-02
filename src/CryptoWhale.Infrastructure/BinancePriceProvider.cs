@@ -1,5 +1,7 @@
 using System.Timers;
 using Binance.Net.Clients;
+using Binance.Net.Objects;
+using CryptoExchange.Net.Objects.Sockets;
 using CryptoWhale.Domain;
 
 namespace CryptoWhale.Infrastructure;
@@ -7,76 +9,60 @@ namespace CryptoWhale.Infrastructure;
 public class BinancePriceProvider : IPriceProvider, IDisposable
 {
     private readonly string _symbol;
-    private readonly BinanceRestClient _restClient;
-    private System.Timers.Timer? _timer;
+    private readonly BinanceSocketClient _socketClient;
     private bool _disposed;
+
+    private UpdateSubscription? _subscription;
 
     public event Action<PriceTick>? OnPriceReceived;
 
     public BinancePriceProvider(string symbol)
     {
         _symbol = symbol;
-        _restClient = new BinanceRestClient();
+        _socketClient = new BinanceSocketClient();
     }
 
     public async Task StartAsync()
     {
-        if (_timer != null) return;
+        Console.WriteLine($"Connecting to Websocket for {_symbol}...");
 
-        _timer = new System.Timers.Timer(2000);
-        _timer.Elapsed += OnTimerElapsed;
-        _timer.AutoReset = true;
-        _timer.Enabled = true;
+        var subscriptionResult = await _socketClient.SpotApi.ExchangeData.SubscribeToTickerUpdatesAsync(_symbol, data =>
+        {
+            var tick = data.Data;
+            var priceTick = new PriceTick
+            {
+                Symbol = _symbol,
+                Price = tick.LastPrice,
+                CreatedAt = DateTime.UtcNow
+            };
 
-        Console.WriteLine($"BinancePriceProvider started for {_symbol}");
+            OnPriceReceived?.Invoke(priceTick);
+        });
 
-        await FetchPrice();
+        if (subscriptionResult.Success)
+        {
+            _subscription = subscriptionResult.Data;
+            Console.WriteLine($"Websocket connected! {_symbol}");
+        }
+        else
+        {
+            Console.WriteLine($"Error connect to WebSocket {_symbol}: {subscriptionResult.Error}");
+        }
     }
 
     public async Task StopAsync()
     {
-        _timer?.Stop();
-        _timer?.Dispose();
-        _timer = null;
-
-        Console.WriteLine($"BinancePriceProvider stopped for {_symbol}");
-    }
-
-    private async void OnTimerElapsed(object? sender, ElapsedEventArgs e)
-    {
-        await FetchPrice();
-    }
-
-    private async Task FetchPrice()
-    {
-        try
+        if (_subscription != null)
         {
-            var result = await _restClient.SpotApi.ExchangeData.GetTickerAsync(_symbol);
-            
-            if (result.Success && result.Data != null)
-            {
-                var tick = new PriceTick
-                {
-                    Symbol = _symbol,
-                    Price = result.Data.LastPrice,
-                    CreatedAt = DateTime.UtcNow,
-                };
-
-                OnPriceReceived?.Invoke(tick);
-            }
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error fetching price for {_symbol}: {ex}");
+            await _subscription.CloseAsync(); 
+            Console.WriteLine($"WebSocket disabled for {_symbol}");
         }
     }
 
     public void Dispose()
     {
         if (_disposed) return;
-        _timer?.Dispose();
-        _restClient?.Dispose();
-        _disposed = true;        
+        _socketClient?.Dispose();
+        _disposed = true;
     }
-
 }

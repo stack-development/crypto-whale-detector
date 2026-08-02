@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CryptoWhale.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9b32e1ac08b04d4513c167cca9b55230ff3496b6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e1ed90607d56e8c50d9c47410f4d1eddbde7b3d8")]
 [assembly: System.Reflection.AssemblyProductAttribute("CryptoWhale.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CryptoWhale.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
